@@ -1,0 +1,303 @@
+/* ===================== GENERAL ===================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+}
+.section {
+    padding: 80px 20px;
+}
+h1, h2, h3 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+a { text-decoration: none; }
+
+/* ===================== HEADER ===================== */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    background: #111;
+    padding: 10px 0;
+    z-index: 1000;
+}
+.nav-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.nav-container a, #mode-toggle {
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.nav-container a:hover, #mode-toggle:hover {
+    background-color: #333;
+}
+
+/* ===================== PROFILE ===================== */
+.profile-section {
+    text-align: center;
+}
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    object-fit: cover;
+    border: 3px solid #fff;
+}
+.resume-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background-color: #222;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.resume-btn:hover { background-color: #333; }
+
+/* TIMELINE / EXPERIENCE */
+.timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* Vertical line */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #555;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Timeline items */
+.timeline-item {
+    width: 50%;
+    padding: 20px 40px;
+    position: relative;
+    box-sizing: border-box;
+}
+.timeline-item.left { left: 0; text-align: right; }
+.timeline-item.right { left: 50%; text-align: left; }
+
+/* Content box */
+.timeline-content {
+    background: #111;
+    text-align: left;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    position: relative;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+    .timeline-item {
+        width: 100%;
+        padding: 20px 30px;
+        text-align: left;
+        margin-bottom: 60px;
+    }
+    .timeline-item.left, .timeline-item.right { left: 0; }
+    .timeline-container::before { left: 28px; }
+}
+/* ===================== PROFILE PHOTO ===================== */
+/* PROFILE PHOTO */
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    object-fit: cover;
+    border: 3px solid #fff; /* default white border for dark mode */
+    transition: border 0.3s;
+}
+
+/* Light mode border */
+body.light-mode .profile-photo {
+    border: 3px solid #111; /* dark border in light mode */
+}
+
+/* ===================== SKILLS ===================== */
+.skills-clusters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+.skill-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 8px;
+    width: 280px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    text-align: center;
+}
+.skill-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+.skill-badges span {
+    background: #fff;
+    color: #000;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* ===================== PROJECTS ===================== */
+.projects-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+.project-card {
+    background: #111;
+    width: 280px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+.project-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+.project-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* ===================== CERTIFICATIONS ===================== */
+.certifications-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+.cert-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 8px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+.verify-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: #222;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.verify-btn:hover { background: #333; }
+
+/* ===================== LIGHT MODE ===================== */
+body.light-mode {
+    background-color: #fff;
+    color: #000;
+}
+body.light-mode .timeline-content,
+body.light-mode .skill-card,
+body.light-mode .project-card,
+body.light-mode .cert-card {
+    background-color: #f0f0f0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+body.light-mode .skill-badges span { background: #000; color: #fff; }
+body.light-mode .resume-btn, body.light-mode .verify-btn { background-color: #ddd; color: #000; }
+body.light-mode .resume-btn:hover, body.light-mode .verify-btn:hover { background-color: #ccc; }
+
+/* ===================== RESPONSIVE ===================== */
+@media screen and (max-width: 768px) {
+    .timeline-item { width: 100%; text-align: left; padding: 20px 20px; }
+    .timeline-item.left, .timeline-item.right { left: 0; }
+    .timeline-item::after { left: 20px; transform: translateX(0); }
+}
+
+/* PROFILE INTRO / ABOUT ME */
+.profile-intro {
+    max-width: 900px;
+    margin: 30px auto 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #f0f0f0; /* default for dark mode */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease-in-out;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+body.light-mode .profile-intro {
+    color: #111; /* text color for light mode */
+}
+
+/* Animate on scroll */
+.profile-intro.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PROGRAMS & LEADERSHIP */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.program-card {
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+body.light-mode .program-card {
+    background: #f9f9f9;
+    color: #111;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+/* Animate on scroll */
+.program-card.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.8s ease-in-out;
+}
+
